@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>César Valenzuela Maass — Análisis Territorial · Distrito 9 | B. Consultoría</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Instrument+Serif:ital@0;1&display=swap');
+:root{--navy:#1B2A4A;--navy-l:#243656;--navy-xl:#F0F2F6;--teal:#2D9B83;--teal-d:#1E7A66;--teal-l:#E6F5F1;--grey:#F7F7F5;--grey-2:#EDECE8;--grey-3:#D4D2CC;--t1:#1A1A18;--t2:#5A584F;--t3:#8A877D;--red:#C23D2E;--h0:#F0F2F6;--h1:#C7D0E0;--h2:#9EAFC8;--h3:#6D87AB;--h4:#4A6B94;--h5:#2D5078;--h6:#1B3A5C;--h7:#1B2A4A;--fd:'Instrument Serif',Georgia,serif;--fb:'DM Sans',-apple-system,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--fb);background:var(--grey);color:var(--t1);line-height:1.6;-webkit-font-smoothing:antialiased}.wrap{max-width:960px;margin:0 auto;padding:0 1.5rem 3rem}
+.topbar{background:var(--navy);padding:12px 0}.topbar-inner{max-width:960px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between}.topbar-brand{font-size:13px;font-weight:500;color:rgba(255,255,255,.85);letter-spacing:.03em}.topbar-brand span{color:var(--teal);font-weight:600}.topbar-tag{font-size:11px;color:rgba(255,255,255,.5)}
+.header{background:var(--navy);padding:2rem 0 2.5rem;margin-bottom:2rem}.header-inner{max-width:960px;margin:0 auto;padding:0 1.5rem}.header-cat{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem}.header h1{font-family:var(--fd);font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:400;line-height:1.15;color:#fff;margin-bottom:.5rem}.header h1 em{font-style:italic;color:var(--teal)}.header-sub{font-size:14px;color:rgba(255,255,255,.6);max-width:640px}
+.mstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--grey-3);border:1px solid var(--grey-3);border-radius:10px;overflow:hidden;margin-bottom:2.5rem}.mc{background:#fff;padding:1.25rem 1rem;text-align:center}.mc-l{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:4px}.mc-v{font-family:var(--fd);font-size:1.6rem;font-weight:400;color:var(--navy)}.mc-n{font-size:11px;color:var(--t2);margin-top:2px}
+.sec{margin-bottom:2.5rem}h2{font-family:var(--fd);font-size:1.3rem;font-weight:400;color:var(--navy);margin-bottom:.2rem}.ssub{font-size:13px;color:var(--t3);margin-bottom:1rem}
+.map-card{background:#fff;border:1px solid var(--grey-3);border-radius:10px;overflow:hidden;margin-bottom:2.5rem}.map-head{padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--grey-2)}.map-head h3{font-family:var(--fd);font-size:1.05rem;font-weight:400;color:var(--navy)}.legend-strip{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t3);font-weight:500}.legend-strip .lb{display:flex;height:10px;border-radius:3px;overflow:hidden;width:100px}.legend-strip .lb span{flex:1}#map{height:480px;width:100%;background:var(--grey)}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}.bar-lbl{width:115px;font-size:13px;text-align:right;flex-shrink:0}.bar-trk{flex:1;height:26px;background:var(--grey-2);border-radius:5px;overflow:hidden}.bar-f{height:100%;border-radius:5px;display:flex;align-items:center;padding:0 10px;font-size:11px;font-weight:500;color:#fff;white-space:nowrap}.bar-x{width:65px;font-size:12px;color:var(--t2);text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+.tbl-wrap{background:#fff;border:1px solid var(--grey-3);border-radius:10px;overflow:hidden}.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th{text-align:left;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);padding:10px 12px;background:var(--grey);border-bottom:1px solid var(--grey-3)}.tbl th:not(:first-child){text-align:right}.tbl td{padding:10px 12px;border-bottom:1px solid var(--grey-2)}.tbl td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.tbl tr:last-child td{border-bottom:none}.hi{background:var(--teal-l)}.rk{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:10px;font-weight:700}.rk-t{background:var(--teal);color:#fff}.rk-m{background:#FDF5E1;color:#B8860B}.rk-l{background:var(--grey-2);color:var(--t3)}
+.chart-w{position:relative;height:300px;margin:1rem 0}
+.insight{background:#fff;border-radius:10px;border:1px solid var(--grey-3);padding:1.5rem;border-left:4px solid var(--navy);margin-bottom:1rem}.insight-t{font-weight:600;font-size:13px;color:var(--navy);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.03em}.insight p{font-size:13.5px;color:var(--t2);line-height:1.65;margin-bottom:.5rem}.insight p:last-child{margin-bottom:0}.insight strong{color:var(--t1);font-weight:500}.insight-alert{border-left-color:var(--red)}.insight-alert .insight-t{color:var(--red)}
+.ft{margin-top:2rem;padding:1.5rem;background:var(--navy);border-radius:10px;color:rgba(255,255,255,.5);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.ft span:first-child{color:rgba(255,255,255,.7)}
+.custom-tooltip{background:#fff!important;border:1px solid #D4D2CC!important;border-radius:8px!important;padding:10px 14px!important;box-shadow:0 4px 12px rgba(0,0,0,.1)!important}.custom-tooltip:before{display:none!important}.map-label{background:none!important;border:none!important}
+@media(max-width:700px){.mstrip{grid-template-columns:repeat(2,1fr)}.bar-lbl{width:85px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><div class="topbar-brand"><span>B.</span> Consultoría · Gestión Estratégica</div><div class="topbar-tag">Documento de trabajo · Uso interno</div></div></div>
+<div class="header"><div class="header-inner">
+  <div class="header-cat">Análisis electoral · Distrito 9 · RM · 16 noviembre 2025</div>
+  <h1>César Valenzuela <em>Maass</em></h1>
+  <p class="header-sub">Partido Socialista de Chile · Pacto C — Unidad por Chile · Diputado electo<br>Distribución territorial de la votación y lectura estratégica</p>
+</div></div>
+<div class="wrap">
+
+<div class="mstrip">
+  <div class="mc"><div class="mc-l">Votos obtenidos</div><div class="mc-v">23.877</div><div class="mc-n">6,99% votos válidos</div></div>
+  <div class="mc"><div class="mc-l">Ranking distrito</div><div class="mc-v">6°</div><div class="mc-n">de 53 candidatos</div></div>
+  <div class="mc"><div class="mc-l">Concentración</div><div class="mc-v">52%</div><div class="mc-n">Renca + Quinta Normal</div></div>
+  <div class="mc"><div class="mc-l">Mejor penetración</div><div class="mc-v">14,1%</div><div class="mc-n">Quinta Normal (1° lugar)</div></div>
+</div>
+
+<div class="sec">
+  <h2>Mapa de calor territorial</h2>
+  <p class="ssub">Porcentaje de votos válidos capturados en cada comuna. Usa scroll o los controles +/- para acercar y alejar.</p>
+  <div class="map-card">
+    <div class="map-head"><h3>Penetración comunal — Distrito 9</h3>
+      <div class="legend-strip"><span>1%</span><div class="lb"><span style="background:var(--h0)"></span><span style="background:var(--h1)"></span><span style="background:var(--h2)"></span><span style="background:var(--h3)"></span><span style="background:var(--h5)"></span><span style="background:var(--h7)"></span></div><span>14%</span></div>
+    </div>
+    <div id="map"></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Concentración territorial del voto</h2>
+  <p class="ssub">Distribución porcentual de los 23.877 votos entre las 8 comunas del distrito</p>
+  <div class="bar-row"><div class="bar-lbl">Renca</div><div class="bar-trk"><div class="bar-f" style="width:26.2%;background:var(--h7)">6.265</div></div><div class="bar-x">26,2%</div></div>
+  <div class="bar-row"><div class="bar-lbl">Quinta Normal</div><div class="bar-trk"><div class="bar-f" style="width:25.8%;background:var(--h7)">6.158</div></div><div class="bar-x">25,8%</div></div>
+  <div class="bar-row"><div class="bar-lbl">Cerro Navia</div><div class="bar-trk"><div class="bar-f" style="width:13.6%;background:var(--h4)">3.258</div></div><div class="bar-x">13,6%</div></div>
+  <div class="bar-row"><div class="bar-lbl">Recoleta</div><div class="bar-trk"><div class="bar-f" style="width:10.8%;background:var(--h3)">2.576</div></div><div class="bar-x">10,8%</div></div>
+  <div class="bar-row"><div class="bar-lbl">Conchalí</div><div class="bar-trk"><div class="bar-f" style="width:10.5%;background:var(--h3)">2.514</div></div><div class="bar-x">10,5%</div></div>
+  <div class="bar-row"><div class="bar-lbl">Lo Prado</div><div class="bar-trk"><div class="bar-f" style="width:7.3%;background:var(--h2)">1.747</div></div><div class="bar-x">7,3%</div></div>
+  <div class="bar-row"><div class="bar-lbl">Independencia</div><div class="bar-trk"><div class="bar-f" style="width:3.6%;background:var(--h1)"></div></div><div class="bar-x">3,6%</div></div>
+  <div class="bar-row"><div class="bar-lbl">Huechuraba</div><div class="bar-trk"><div class="bar-f" style="width:2.1%;background:var(--h0)"></div></div><div class="bar-x">2,1%</div></div>
+</div>
+
+<div class="sec">
+  <h2>Penetración vs. volumen</h2>
+  <p class="ssub">Eje X: tamaño del electorado comunal · Eje Y: porcentaje capturado · Burbuja: cantidad de votos</p>
+  <div style="background:#fff;border:1px solid var(--grey-3);border-radius:10px;padding:1rem;"><div class="chart-w"><canvas id="bChart" role="img" aria-label="Gráfico burbuja"></canvas></div></div>
+</div>
+
+<div class="sec">
+  <h2>Posición competitiva por comuna</h2>
+  <p class="ssub">Ranking de Valenzuela entre los 53 candidatos del distrito en cada comuna</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Comuna</th><th>Rank</th><th>Votos CV</th><th>% válidos</th><th>1° lugar en comuna</th><th>Votos 1°</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td>Quinta Normal</td><td><span class="rk rk-t">1</span></td><td>6.158</td><td>14,1%</td><td style="color:var(--teal);font-weight:500">Valenzuela (PS)</td><td>6.158</td></tr>
+      <tr class="hi"><td>Renca</td><td><span class="rk rk-t">2</span></td><td>6.265</td><td>13,5%</td><td>Barrera (PC)</td><td>6.598</td></tr>
+      <tr><td>Cerro Navia</td><td><span class="rk rk-m">6</span></td><td>3.258</td><td>7,8%</td><td>Barrera (PC)</td><td>5.606</td></tr>
+      <tr><td>Conchalí</td><td><span class="rk rk-l">10</span></td><td>2.514</td><td>5,6%</td><td>Barrera (PC)</td><td>5.708</td></tr>
+      <tr><td>Lo Prado</td><td><span class="rk rk-l">11</span></td><td>1.747</td><td>5,3%</td><td>Barrera (PC)</td><td>4.292</td></tr>
+      <tr><td>Recoleta</td><td><span class="rk rk-l">12</span></td><td>2.576</td><td>4,8%</td><td>Barrera (PC)</td><td>8.597</td></tr>
+      <tr><td>Independencia</td><td><span class="rk rk-l">18</span></td><td>857</td><td>2,6%</td><td>Rivero (PS)</td><td>5.528</td></tr>
+      <tr><td>Huechuraba</td><td><span class="rk rk-l">20</span></td><td>502</td><td>1,1%</td><td>Cuadrado (PPD)</td><td>23.220</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="sec">
+  <h2>Lectura estratégica</h2>
+  <p class="ssub">Diagnóstico de la estructura de votación y sus implicancias</p>
+  <div class="insight"><div class="insight-t">1. Base electoral hiperlocal</div><p>Valenzuela concentra el <strong>52% de su votación en dos comunas contiguas</strong> — Renca (26,2%) y Quinta Normal (25,8%). No es penetración distrital; es anclaje territorial construido desde redes locales, no desde proyección mediática o partidaria.</p><p>En las 6 comunas restantes no supera el 8% de penetración. En Huechuraba es candidato N°20 de 53 (1,1%), eclipsado por Cuadrado (PPD) con 23.220 votos.</p></div>
+  <div class="insight"><div class="insight-t">2. Elección por arrastre de pacto</div><p>Valenzuela es el <strong>6° más votado</strong> con 23.877 votos. Unidad por Chile acumuló el <strong>50,7% de los votos válidos</strong> (173.100), lo que bajo D'Hondt asegura 3 de 7 escaños. Cuadrado (45.676) y Barrera (38.948) anclan la lista; Valenzuela entra como tercer arrastre.</p><p>Sin el pacto, sus votos no asegurarían escaño frente a Murath (PNL, 21.919) o Giordano (FA, 21.372), quien queda fuera con apenas 2.500 votos menos.</p></div>
+  <div class="insight"><div class="insight-t">3. Competencia intra-coalición: el factor Rivero</div><p>En Independencia, Valenzuela es 18° — pero <strong>Carola Rivero (PS)</strong> es primera mayoría con 5.528 votos. Ratio 6,5:1. El PS corrió dos candidatos que fragmentaron su alcance territorial en vez de complementarlo.</p></div>
+  <div class="insight insight-alert"><div class="insight-t">4. Vulnerabilidad estructural</div><p>Valenzuela depende de dos factores que no controla: (a) la fuerza del pacto Unidad por Chile y (b) que el PS mantenga presencia en Renca y Quinta Normal. Si el pacto se reconfigura o un competidor territorial emerge en sus comunas base, su escaño queda expuesto.</p><p>Contraste: Barrera (PC) es 1° en 5 de 8 comunas. Cuadrado domina Huechuraba. Valenzuela no tiene ni la transversalidad de uno ni la profundidad del otro.</p></div>
+  <div class="insight insight-alert"><div class="insight-t">5. Señal del voto nulo</div><p>El Distrito 9 registra <strong>23,2% de votos nulos</strong> — casi 1 de cada 4 emitidos. Cerro Navia (25,8%), Renca (25,7%) y Lo Prado (25,2%) lideran. En un distrito popular con voto obligatorio, esto señala rechazo activo o desinformación sobre la papeleta.</p></div>
+</div>
+
+<div class="ft"><span>B. Consultoría · Fuente: SERVEL · Elección id_6 · Cartografía: UV 2024 (IDE Chile)</span><span>2.122 de 2.124 mesas escrutadas (99,91%)</span></div>
+</div>
+
+<script>
+var geoData={"type":"FeatureCollection","features":[{"type":"Feature","properties":{"t_com_nom":"CERRO NAVIA"},"geometry":{"type":"Polygon","coordinates":[[[-70.7288,-33.4364],[-70.7409,-33.4364],[-70.7408,-33.4299],[-70.7466,-33.43],[-70.7567,-33.4273],[-70.7629,-33.4276],[-70.7668,-33.4258],[-70.768,-33.4263],[-70.7726,-33.425],[-70.7747,-33.4229],[-70.7768,-33.4222],[-70.7777,-33.42],[-70.7807,-33.4171],[-70.7821,-33.4167],[-70.7823,-33.4138],[-70.7759,-33.4136],[-70.7712,-33.4146],[-70.7604,-33.4125],[-70.7503,-33.4122],[-70.7353,-33.4121],[-70.7272,-33.4135],[-70.7224,-33.4117],[-70.7159,-33.4152],[-70.7223,-33.4388],[-70.7288,-33.4364]]]}},{"type":"Feature","properties":{"t_com_nom":"CONCHALI"},"geometry":{"type":"Polygon","coordinates":[[[-70.6668,-33.399],[-70.6819,-33.403],[-70.6893,-33.3906],[-70.7003,-33.3662],[-70.6945,-33.3659],[-70.6823,-33.3669],[-70.6568,-33.3764],[-70.6577,-33.3784],[-70.6572,-33.3929],[-70.6582,-33.3997],[-70.6668,-33.399]]]}},{"type":"Feature","properties":{"t_com_nom":"HUECHURABA"},"geometry":{"type":"Polygon","coordinates":[[[-70.6407,-33.3832],[-70.6456,-33.3805],[-70.6812,-33.3672],[-70.6889,-33.3662],[-70.6927,-33.3529],[-70.6882,-33.3469],[-70.6875,-33.3428],[-70.6801,-33.3378],[-70.6817,-33.3309],[-70.6678,-33.3279],[-70.6625,-33.3291],[-70.6585,-33.3282],[-70.6504,-33.3352],[-70.6452,-33.342],[-70.6404,-33.3426],[-70.6321,-33.3402],[-70.6239,-33.3407],[-70.6186,-33.3421],[-70.6086,-33.3393],[-70.6051,-33.3395],[-70.6031,-33.3383],[-70.5982,-33.3382],[-70.5959,-33.3365],[-70.595,-33.3377],[-70.5903,-33.3394],[-70.5888,-33.3444],[-70.5823,-33.3507],[-70.5876,-33.3541],[-70.5922,-33.3551],[-70.5976,-33.3604],[-70.6008,-33.3623],[-70.5973,-33.3648],[-70.5972,-33.3714],[-70.6004,-33.3761],[-70.5996,-33.3785],[-70.6037,-33.3822],[-70.6023,-33.386],[-70.6024,-33.3891],[-70.609,-33.3977],[-70.6103,-33.4057],[-70.6176,-33.3987],[-70.6226,-33.3968],[-70.6236,-33.3947],[-70.6276,-33.3927],[-70.6407,-33.3832]]]}},{"type":"Feature","properties":{"t_com_nom":"INDEPENDENCIA"},"geometry":{"type":"Polygon","coordinates":[[[-70.6516,-33.4319],[-70.6713,-33.426],[-70.6747,-33.4217],[-70.6782,-33.4188],[-70.6803,-33.406],[-70.6819,-33.403],[-70.6722,-33.3997],[-70.6676,-33.3996],[-70.668,-33.3991],[-70.6582,-33.3997],[-70.6582,-33.4005],[-70.6602,-33.4009],[-70.6582,-33.4005],[-70.6572,-33.4053],[-70.6531,-33.4064],[-70.6535,-33.4113],[-70.6527,-33.4113],[-70.6526,-33.4174],[-70.6501,-33.4178],[-70.6516,-33.4319]]]}},{"type":"Feature","properties":{"t_com_nom":"LO PRADO"},"geometry":{"type":"Polygon","coordinates":[[[-70.7073,-33.4473],[-70.7056,-33.4572],[-70.713,-33.4584],[-70.7389,-33.4534],[-70.7396,-33.4467],[-70.7406,-33.4457],[-70.7409,-33.4364],[-70.729,-33.4364],[-70.7228,-33.4388],[-70.7215,-33.4366],[-70.7071,-33.4381],[-70.7073,-33.4473]]]}},{"type":"Feature","properties":{"t_com_nom":"QUINTA NORMAL"},"geometry":{"type":"Polygon","coordinates":[[[-70.6923,-33.448],[-70.7071,-33.4488],[-70.7071,-33.4381],[-70.7215,-33.4366],[-70.7159,-33.4152],[-70.7224,-33.4117],[-70.7208,-33.4104],[-70.7159,-33.4099],[-70.7131,-33.408],[-70.7038,-33.4082],[-70.695,-33.4137],[-70.6915,-33.4175],[-70.688,-33.4199],[-70.6714,-33.4265],[-70.6718,-33.4283],[-70.6772,-33.4266],[-70.6802,-33.4283],[-70.6807,-33.4299],[-70.6801,-33.4384],[-70.6818,-33.4386],[-70.6819,-33.4375],[-70.6808,-33.4373],[-70.6809,-33.436],[-70.6836,-33.4365],[-70.6841,-33.4387],[-70.6918,-33.4393],[-70.6923,-33.448]]]}},{"type":"Feature","properties":{"t_com_nom":"RECOLETA"},"geometry":{"type":"Polygon","coordinates":[[[-70.6362,-33.4306],[-70.6354,-33.4357],[-70.6516,-33.4319],[-70.6501,-33.4178],[-70.6526,-33.4174],[-70.6527,-33.4113],[-70.6535,-33.4113],[-70.6531,-33.4064],[-70.6572,-33.4053],[-70.6583,-33.4001],[-70.6572,-33.3929],[-70.6577,-33.3784],[-70.6568,-33.3764],[-70.6413,-33.3827],[-70.6276,-33.3927],[-70.6236,-33.3947],[-70.6226,-33.3968],[-70.6176,-33.3987],[-70.6103,-33.4057],[-70.6164,-33.4108],[-70.621,-33.4128],[-70.6257,-33.4185],[-70.6319,-33.4216],[-70.6334,-33.4267],[-70.6362,-33.4306]]]}},{"type":"Feature","properties":{"t_com_nom":"RENCA"},"geometry":{"type":"Polygon","coordinates":[[[-70.7353,-33.4121],[-70.7604,-33.4125],[-70.7712,-33.4146],[-70.7759,-33.4136],[-70.7823,-33.4138],[-70.7825,-33.4062],[-70.7815,-33.4044],[-70.7569,-33.3837],[-70.7517,-33.3856],[-70.7511,-33.3896],[-70.7483,-33.3903],[-70.7438,-33.3893],[-70.7394,-33.3896],[-70.7368,-33.3932],[-70.7351,-33.3936],[-70.7269,-33.3914],[-70.7198,-33.3918],[-70.7112,-33.3909],[-70.7043,-33.3835],[-70.6962,-33.3821],[-70.6955,-33.3838],[-70.6942,-33.3834],[-70.6949,-33.3817],[-70.6935,-33.3813],[-70.6889,-33.3914],[-70.6805,-33.4055],[-70.6784,-33.4184],[-70.6711,-33.4256],[-70.6714,-33.4265],[-70.6743,-33.4256],[-70.688,-33.4199],[-70.6915,-33.4175],[-70.695,-33.4137],[-70.7014,-33.4093],[-70.7058,-33.4077],[-70.7131,-33.408],[-70.7154,-33.4097],[-70.7204,-33.4102],[-70.7268,-33.4135],[-70.7353,-33.4121]]]}}]};
+var vData={'CERRO NAVIA':{votos:3258,pct:7.81,rank:6,pt:13.6},'CONCHALI':{votos:2514,pct:5.56,rank:10,pt:10.5},'HUECHURABA':{votos:502,pct:1.11,rank:20,pt:2.1},'INDEPENDENCIA':{votos:857,pct:2.63,rank:18,pt:3.6},'LO PRADO':{votos:1747,pct:5.33,rank:11,pt:7.3},'QUINTA NORMAL':{votos:6158,pct:14.11,rank:1,pt:25.8},'RECOLETA':{votos:2576,pct:4.77,rank:12,pt:10.8},'RENCA':{votos:6265,pct:13.47,rank:2,pt:26.2}};
+var nm={'CERRO NAVIA':'Cerro Navia','CONCHALI':'Conchalí','HUECHURABA':'Huechuraba','INDEPENDENCIA':'Independencia','LO PRADO':'Lo Prado','QUINTA NORMAL':'Quinta Normal','RECOLETA':'Recoleta','RENCA':'Renca'};
+function gc(p){return p>12?'#1B2A4A':p>9?'#1B3A5C':p>7?'#2D5078':p>5?'#4A6B94':p>3?'#6D87AB':p>1.5?'#9EAFC8':'#C7D0E0'}
+var map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([-33.393,-70.682],13);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',{maxZoom:18}).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:18,pane:'shadowPane'}).addTo(map);
+var gj=L.geoJSON(geoData,{
+  style:function(f){var v=vData[f.properties.t_com_nom];return{fillColor:gc(v?v.pct:0),weight:2,color:'#fff',fillOpacity:0.82}},
+  onEachFeature:function(f,ly){var v=vData[f.properties.t_com_nom];var n=nm[f.properties.t_com_nom]||f.properties.t_com_nom;
+    ly.bindTooltip('<div style="font-family:DM Sans,sans-serif;font-size:13px;line-height:1.5"><strong style="font-size:14px">'+n+'</strong><br><span style="color:#2D9B83;font-weight:600;font-size:16px">'+v.pct+'%</span> de votos válidos<br>'+v.votos.toLocaleString('es-CL')+' votos · Rank #'+v.rank+'<br>'+v.pt+'% del total de Valenzuela</div>',{sticky:true,className:'custom-tooltip',direction:'top',offset:[0,-10]});
+    ly.on('mouseover',function(e){this.setStyle({weight:3,color:'#1B2A4A',fillOpacity:0.95})});
+    ly.on('mouseout',function(e){gj.resetStyle(e.target)});
+  }
+}).addTo(map);
+map.fitBounds(gj.getBounds().pad(0.05));
+gj.eachLayer(function(ly){var c=ly.getBounds().getCenter();var v=vData[ly.feature.properties.t_com_nom];var n=nm[ly.feature.properties.t_com_nom];var dk=v.pct>9;
+  var ic=L.divIcon({className:'map-label',html:'<div style="text-align:center;font-family:DM Sans,sans-serif;pointer-events:none"><div style="font-size:11px;font-weight:500;color:'+(dk?'rgba(255,255,255,.9)':'#1A1A18')+'">'+n+'</div><div style="font-family:Instrument Serif,serif;font-size:15px;font-weight:500;color:'+(dk?'#fff':'#1B2A4A')+'">'+v.pct+'%</div></div>',iconSize:[100,30],iconAnchor:[50,15]});
+  L.marker(c,{icon:ic,interactive:false}).addTo(map);
+});
+var comunas=['Quinta Normal','Renca','Cerro Navia','Conchalí','Lo Prado','Recoleta','Independencia','Huechuraba'];
+var votos=[6158,6265,3258,2514,1747,2576,857,502];
+var pctArr=[14.11,13.47,7.81,5.56,5.33,4.77,2.63,1.11];
+var vv=[43632,46507,41696,45213,32778,53968,32604,45324];
+var cols=['#1B2A4A','#1B3A5C','#4A6B94','#6D87AB','#6D87AB','#9EAFC8','#C7D0E0','#F0F2F6'];
+new Chart(document.getElementById('bChart'),{type:'bubble',data:{datasets:comunas.map(function(n,i){return{label:n,data:[{x:vv[i],y:pctArr[i],r:Math.max(votos[i]/350,4)}],backgroundColor:cols[i]+'CC',borderColor:cols[i],borderWidth:1.5}})},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:10,right:20,bottom:10,left:10}},scales:{x:{title:{display:true,text:'Votos válidos en la comuna',color:'#8A877D',font:{size:12}},grid:{color:'#EDECE8'},ticks:{color:'#8A877D',font:{size:11},callback:function(v){return(v/1000).toFixed(0)+'k'}},min:28000,max:58000},y:{title:{display:true,text:'% votos válidos capturado',color:'#8A877D',font:{size:12}},grid:{color:'#EDECE8'},ticks:{color:'#8A877D',font:{size:11},callback:function(v){return v+'%'}},min:0,max:16}},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){var i=ctx.datasetIndex;return comunas[i]+': '+votos[i].toLocaleString('es-CL')+' votos ('+pctArr[i]+'%)'}}}}},plugins:[{afterDraw:function(ch){ch.data.datasets.forEach(function(ds,i){var m=ch.getDatasetMeta(i);if(m.data[0]){var pt=m.data[0];var ctx=ch.ctx;ctx.save();ctx.textAlign='center';ctx.textBaseline='bottom';ctx.font='500 11px "DM Sans",sans-serif';ctx.fillStyle='#1A1A18';ctx.fillText(comunas[i],pt.x,pt.y-(pt.options.radius||5)-4);ctx.restore()}})}}]});
+</script>
+</body>
+</html>
